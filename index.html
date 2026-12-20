@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<div class="clicker">
+    <p id="number">0</p>
+    <button onclick="tik(1)">click</button>
+    <button onclick="tik(2)">click x2</button>
+    <button onclick="tik(100)">click x100</button>
+    <button onclick="tik(1000)">click x1000</button>
+    <button onclick="tik(100000)">click x100000</button>
+    <button onclick="tik(1000000)">click x1000000</button>
+    <button onclick="tik(100000000)">click x100000000</button>
+
+</div>    
+</body>
+
+<script>
+let number = document.getElementById('number');
+
+let score = 0;
+let viewScore = `${score}`;
+
+function formatScore(score) {
+    if (score < 1000) {
+        return `${score}`;
+    }
+    const kCount = Math.floor(String(score).length / 3);
+    const value = score / Math.pow(1000, kCount);
+    const rounded = Math.round(value * 10) / 10;
+    return `${rounded}${'к'.repeat(kCount)}`;
+}
+
+function tik(x) {
+    score += 1*x;
+    viewScore = formatScore(score);
+    number.innerHTML = `${viewScore}`;
+
+    console.log('Робит');
+    number.style.backgroundColor = `rgb(${score}, 0, 0)`;
+}
+</script>    
+<style>
+body{
+    color: white;
+    background-color: rgb(0, 0, 0);
+}
+</style>
+</html>
